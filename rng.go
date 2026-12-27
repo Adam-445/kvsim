@@ -1,26 +1,50 @@
 package main
 
-/*
-* Since state is incremented by an odd constant and output function is a bijection
-* (xor shifts and multiplications by odd constants are invertible), over its period
-* of 2^64 the result of SplitMix a permutation of all the 2^64 bit integers (no value is repeated).
-* For that reason it is an excellent choice to fill other generators starting from a seed
- */
+const (
+	goldenGamma = 0x9e3779b97f4a7c15
+	mix1        = 0xbf58476d1ce4e5b9
+	mix2        = 0x94d049bb133111eb
+)
 
-type rng struct{ state uint64 }
+// SplitMix64 is a pseudorandom number generator
+// Since state is incremented by an odd constant and output function is a bijection
+// (xor shifts and multiplications by odd constants are invertible), over its period
+// of 2^64 the result of SplitMix is a permutation of all the 2^64 64 bit integers (no value is repeated).
+type SplitMix64 struct{ state uint64 }
 
-func NewRNG(seed uint64) *rng {
-	return &rng{state: seed} // seed the state with a 64 bit value
+// NewSplitMix64 returns a new SplitMix64 generator seeded with seed
+func NewSplitMix64(seed uint64) *SplitMix64 {
+	return &SplitMix64{state: seed}
 }
 
-// function Next advances the internal state and returns its bits scrambled
-func (x *rng) Next() uint64 {
+// Next advances the internal state and returns a scrambled 64 bit value
+func (r *SplitMix64) Next() uint64 {
 	// Stage 1: Advance
-	x.state += 0x9e3779b97f4a7c15
-	z := x.state
+	r.state += goldenGamma
+	z := r.state
 
 	// Stage 2: Mix
-	z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9
-	z = (z ^ (z >> 27)) * 0x94d049bb133111eb
+	z = (z ^ (z >> 30)) * mix1
+	z = (z ^ (z >> 27)) * mix2
 	return z ^ (z >> 31)
+}
+
+// Below returns an unbiased random value within [0, n[
+// Panics if n == 0
+func (r *SplitMix64) Below(n uint64) uint64 {
+	if n == 0 {
+		panic("SplitMix64.Below: n must be greater than 0")
+	}
+	if n == 1 {
+		return 0
+	}
+
+	// Calculate (2^64 - n) % n. Used to eliminate modulo bias
+	threshold := (-n) % n
+
+	x := r.Next()
+	for x < threshold {
+		x = r.Next()
+	}
+	return x % n
 }
