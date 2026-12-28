@@ -1,12 +1,16 @@
 package main
 
 type Event struct {
-	Time     int64
+	Time     uint64
 	Sequence uint64
 }
 
 type EventQueue struct {
 	events []Event
+}
+
+func NewEventQueue(initialCap int) *EventQueue {
+	return &EventQueue{events: make([]Event, 0, initialCap)}
 }
 
 func (q *EventQueue) Len() int {

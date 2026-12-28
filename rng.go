@@ -1,9 +1,9 @@
 package main
 
 const (
-	goldenGamma = 0x9e3779b97f4a7c15
-	mix1        = 0xbf58476d1ce4e5b9
-	mix2        = 0x94d049bb133111eb
+	goldenGamma uint64 = 0x9e3779b97f4a7c15
+	mix1        uint64 = 0xbf58476d1ce4e5b9
+	mix2        uint64 = 0x94d049bb133111eb
 )
 
 // SplitMix64 is a pseudorandom number generator
