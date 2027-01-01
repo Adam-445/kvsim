@@ -3,6 +3,11 @@ package main
 type Event struct {
 	Time     uint64
 	Sequence uint64
+
+	Kind  uint8
+	Src   uint32
+	Dst   uint32
+	MsgID uint64
 }
 
 type EventQueue struct {
