@@ -1,10 +1,19 @@
 package main
 
+type EventKind uint8
+
+const (
+	EventSend EventKind = iota + 1 // 0 catches uninitialized events
+	EventDeliver
+	EventDrop
+	EventTimeout
+)
+
 type Event struct {
 	Time     uint64
 	Sequence uint64
 
-	Kind  uint8
+	Kind  EventKind
 	Src   uint32
 	Dst   uint32
 	MsgID uint64

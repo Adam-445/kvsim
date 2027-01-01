@@ -11,8 +11,8 @@ const (
 	fnvPrime64  uint64 = 0x100000001b3
 )
 
-func NewTraceHasher() *TraceHasher {
-	return &TraceHasher{h: fnvOffset64}
+func NewTraceHasher() TraceHasher {
+	return TraceHasher{h: fnvOffset64}
 }
 
 // WriteUint8 is the core FNV-1a single byte step
@@ -48,7 +48,7 @@ func (th *TraceHasher) HashEvent(ev Event) {
 	th.WriteUint64(ev.Sequence)
 
 	// ev.Kind
-	th.WriteUint8(ev.Kind)
+	th.WriteUint8(uint8(ev.Kind))
 
 	// ev.Src
 	th.WriteUint32(ev.Src)

@@ -39,7 +39,7 @@ func TestSplitMix64NextDifferentGeneratorsSameResult(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			generators := make([]SplitMix64, tt.nGenerators)
 			for i := range generators {
-				generators[i] = *NewSplitMix64(tt.seed)
+				generators[i] = NewSplitMix64(tt.seed)
 			}
 
 			for range tt.nCalls {

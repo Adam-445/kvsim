@@ -13,8 +13,8 @@ const (
 type SplitMix64 struct{ state uint64 }
 
 // NewSplitMix64 returns a new SplitMix64 generator seeded with seed
-func NewSplitMix64(seed uint64) *SplitMix64 {
-	return &SplitMix64{state: seed}
+func NewSplitMix64(seed uint64) SplitMix64 {
+	return SplitMix64{state: seed}
 }
 
 // Next advances the internal state and returns a scrambled 64 bit value
